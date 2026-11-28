@@ -598,7 +598,7 @@ CSIRO's publications catalogue."""@en ;
 
     # this profile resource plays the role of "Validation"
     # described in this ontology's accompanying Roles vocabulary
-    prof:hasRole role:Validation ;
+    prof:hasRole role:validation ;
 
     # this profile resource's actual file
     prof:hasArtifact &lt;http://example.org/profile/x/resource/validator.ttl&gt;
@@ -620,6 +620,8 @@ CSIRO's publications catalogue."""@en ;
     <pre id="eg-conformance-to-profile"
          class="example nohighlight turtle" aria-busy="false" aria-live="polite"
          title="An example demonstrating how data resources can indicate conformance to profiles.">
+@prefix : &lt;http://example.org/dataset/&gt; .
+
 # Profile X
 <strong>&lt;http://example.org/profile/x> a prof:Profile</strong> ;
       dct:title "Profile X" .
@@ -1046,7 +1048,8 @@ CSIRO's publications catalogue."""@en ;
 
 @prefix ex1: &lt;http://example.org/profile1/&gt; .
 @prefix ex2: &lt;http://example.org/profile2/&gt; .
-@prefix dct: &lt;http://purl.org/dc/terms/&gt; .Property isInheritedFrom in use.
+@prefix ex: &lt;http://example.org/roles/&gt; .
+@prefix dct: &lt;http://purl.org/dc/terms/&gt; .
 @prefix prof: &lt;http://www.w3.org/ns/dx/prof/&gt; .
 @prefix role: &lt;http://www.w3.org/ns/dx/prof/role/&gt; .
 
@@ -1304,14 +1307,14 @@ ex2:Profile_Y
             a document, with a <a href="#Property:format">dct:format</a> value of
             <a href="https://w3id.org/mediatype/application/pdf">application/pdf</a> and a
             <a href="#Property:hasRole">prof:hasRole</a> value of
-            <a href="#Role:guidance">role:Guidance</a>
+            <a href="#Role:guidance">role:guidance</a>
           </li>
           <li>
             a document, with a <a href="#Property:format">dct:format</a> value of
             <a href="https://w3id.org/mediatype/text/turtle">text/turtle</a>, a
             <a href="#Property:conformsTo">dct:conformsTo</a> value of
             <a href="http://www.w3.org/ns/shacl">http://www.w3.org/ns/shacl</a> (the namespace of the [[SHACL]] standard) and a <a href="#Property:hasRole">prof:hasRole</a> value of
-            <a href="#Role:constraints">role:Constraints</a>
+            <a href="#Role:constraints">role:constraints</a>
           </li>
         </ul>
         each with a <a href="#Property:hasArtifact">prof:hasArtifact</a> value of an implementing profile resource object in the
@@ -1366,21 +1369,21 @@ ex2:Profile_Y
   a prof:ResourceDescriptor;
 	rdfs:label "DCAT-AP Guidance Document (Word)" ;
 	dct:format &lt;https://w3id.org/mediatype/application/msword&gt; ;
-	prof:hasRole role:Guidance ;
+	prof:hasRole role:guidance ;
 .
 
 &lt;https://joinup.ec.europa.eu/rdf_entity/http_e_f_fdata_ceuropa_ceu_fw21_f17e18570_b1d77_b4171_b9df5_bb53cb4f017d4&gt;
   a prof:ResourceDescriptor;
 	rdfs:label "DCAT-AP Guidance Document (PDF)" ;
 	dct:format &lt;https://w3id.org/mediatype/application/pdf&gt; ;
-	prof:hasRole role:Guidance ;
+	prof:hasRole role:guidance ;
 .
 
 &lt;https://joinup.ec.europa.eu/rdf_entity/http_e_f_fdata_ceuropa_ceu_fw21_f1131a208_b92e9_b4427_ba40c_b6c47746cd422&gt;
   a prof:ResourceDescriptor;
 	rdfs:label "DCAT-AP Image" ;
 	dct:format &lt;https://w3id.org/mediatype/image/png&gt; ;
-	prof:hasRole role:Guidance ;
+	prof:hasRole role:guidance ;
 .
 
 &lt;https://joinup.ec.europa.eu/rdf_entity/http_e_f_fdata_ceuropa_ceu_fw21_f016d88c3_ba0b3_b4506_bae4e_b758e7401c096&gt;
@@ -1388,7 +1391,7 @@ ex2:Profile_Y
 	rdfs:label "DCAT-AP Constraints" ;
 	dct:conformsTo &lt;http://www.w3.org/ns/shacl&gt;; # the namespace for SHACL
 	dct:format "text/turtle" ;
-	prof:hasRole role:FullConstraints ;
+	prof:hasRole role:constraints ;
 .
     </pre>
   </section>
@@ -1531,7 +1534,7 @@ _:1
     rdfs:label        "Profile Specifcation" ;
     dct:format        &lt;https://w3id.org/mediatype/text/html&gt; ;
     # the official written text specifying the Profile
-    prof:hasRole      role:Specification ;
+    prof:hasRole      role:specification ;
     prof:hasArtifact  &lt;http://linked.data.gov.au/def/CSIRO-ePub-DCAP/&gt; .
 
 # this is an RDF (turtle) version of the DSP constraints for this profile
@@ -1541,7 +1544,7 @@ _:2
     dct:conformsTo    &lt;http://dublincore.org/documents/2008/03/31/dc-dsp/&gt; ; # the constraints conform to the DSP spec
     dct:format        &lt;https://w3id.org/mediatype/text/turtle&gt; ; # it's in Turtle format
     # this is full constraints: if your instance passes these, you're compliant with the profile
-    prof:hasRole      role:Constraints ;
+    prof:hasRole      role:constraints ;
     prof:hasArtifact  &lt;http://test.linked.data.gov.au/test/def/CSIRO-ePub-DCAP/constraints.ttl&gt; .
 
 _:3
@@ -1550,7 +1553,7 @@ _:3
     dct:conformsTo    &lt;http://dublincore.org/documents/2008/03/31/dc-dsp/&gt; ; # the constraints conform to the DSP spec
     dct:format        &lt;https://w3id.org/mediatype/text/plain&gt; ; # it's in plain text format
     # this is full constraints: if your instance passes these, you're compliant with the profile
-    prof:hasRole      role:Constraints ;
+    prof:hasRole      role:constraints ;
     prof:hasArtifact  &lt;http://test.linked.data.gov.au/test/def/CSIRO-ePub-DCAP/constraints-dcap-syntax.txt&gt; .
 
 # this profile resource is a PDF file in the def about how to use the CSIRO-ePub-DCAP
@@ -1559,7 +1562,7 @@ _:4
     rdfs:label        "Guidance document" ;
     dct:format        &lt;https://w3id.org/mediatype/application/pdf&gt; ;
     # general guidance info on how to use/implement this Profile
-    prof:hasRole      role:Guidance ;
+    prof:hasRole      role:guidance ;
     prof:hasArtifact &lt;http://test.linked.data.gov.au/test/def/CSIRO-ePub-DCAP/HowTo.pdf&gt; .
     </pre>
     <p>
@@ -1603,7 +1606,7 @@ _:4
          title="GA Profile of ISO19115 according to PROF in RDF (turtle)">
 @prefix : &lt;http://www.w3.org/ns/dx/prof/examples/ga.ttl#&gt; .
 @prefix prof: &lt;http://www.w3.org/ns/dx/prof/&gt; .
-@prefix roles: &lt;http://www.w3.org/ns/dx/prof/roles/&gt; .
+@prefix role: &lt;http://www.w3.org/ns/dx/prof/role/&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
 @prefix dct: &lt;http://purl.org/dc/terms/&gt; .
 @prefix dc: &lt;http://purl.org/dc/elements/1.1/&gt; .
@@ -1632,7 +1635,7 @@ _:4
 :web
     a prof:ResourceDescriptor ;
     rdfs:label "GA Profile guidance document online" ;
-    prof:hasRole roles:guidance ;
+    prof:hasRole role:guidance ;
     dct:conformsTo :WebPage ;
     dct:format &lt;https://w3id.org/mediatypes/text/html&gt; ;
     prof:hasArtifact &lt;http://pid.geoscience.gov.au/def/schema/ga/ISO19115-1-2014&gt; ;
@@ -1641,7 +1644,7 @@ _:4
 :spec
     a prof:ResourceDescriptor ;
     rdfs:label "GA Profile specification document";
-    prof:hasRole roles:specification ;
+    prof:hasRole role:specification ;
     dct:format &lt;https://w3id.org/mediatypes/application/pdf&gt; ;
     prof:hasArtifact &lt;http://pid.geoscience.gov.au/dataset/ga/122551&gt; ;
 .
@@ -1649,7 +1652,7 @@ _:4
 :schema
     a prof:ResourceDescriptor ;
     rdfs:label "GA Profile XML Schema";
-    prof:hasRole roles:specification ;
+    prof:hasRole role:specification ;
     dct:conformsTo :XSDSchema ;
     dct:format &lt;https://w3id.org/mediatypes/text/xml&gt; ;
     prof:hasArtifact &lt;http://pid.geoscience.gov.au/def/schema/ga/ISO19115-3-2016/gapm.xsd&gt; ;
@@ -1658,7 +1661,7 @@ _:4
 :constraints
     a prof:ResourceDescriptor ;
     rdfs:label "GA Profile Schematron" ;
-    prof:hasRole roles:fullConstraints ;
+    prof:hasRole role:constraints ;
     dct:conformsTo :Schematron ;
     dct:format &lt;https://w3id.org/mediatypes/text/xml&gt; ;
     prof:hasArtifact &lt;http://pid.geoscience.gov.au/def/schema/ga/schematron-rules-ga.sch&gt; ;
@@ -1701,7 +1704,7 @@ _:4
          title="ADMS profile of DCAT according to PROF in RDF (turtle)">
 @prefix : &lt;http://www.w3.org/ns/dx/prof/examples/adms.ttl#&gt; .
 @prefix prof: &lt;http://www.w3.org/ns/dx/prof/&gt; .
-@prefix roles: &lt;http://www.w3.org/ns/dx/prof/roles/&gt; .
+@prefix role: &lt;http://www.w3.org/ns/dx/prof/role/&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
 @prefix dct: &lt;http://purl.org/dc/terms/&gt; .
 @prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
@@ -1711,12 +1714,12 @@ _:4
 #   A series of standards defined in this examples document
 #
 :W3Cnote
-  rdf:type dct:Standard ;
+  a dct:Standard ;
   rdfs:label "W3C Working Group Note Document" ;
 .
 
 :W3Crec
-  rdf:type dct:Standard ;
+  a dct:Standard ;
   rdfs:label "W3C Recommendation Document" ;
 .
 
@@ -1736,8 +1739,8 @@ _:4
 :ADMS-note
     a prof:ResourceDescriptor ;
     rdfs:label "ADMS standard document" ;
-    prof:hasRole roles:specification ;
-    dct:conformsTo prof:W3Cnote ;
+    prof:hasRole role:specification ;
+    dct:conformsTo :W3Cnote ;
     dct:format &lt;https://w3id.org/mediatypes/text/html&gt; ;
     prof:hasArtifact &lt;https://www.w3.org/TR/vocab-adms/&gt; ;
 .
@@ -1745,7 +1748,7 @@ _:4
 :ADMS-rdf
     a prof:ResourceDescriptor ;
     rdfs:label "ADMS RDF vocabulary" ;
-    prof:hasRole roles:vocabulary ;
+    prof:hasRole role:vocabulary ;
     dct:conformsTo &lt;https://www.w3.org/TR/owl2-rdf-based-semantics/&gt; ,
                    &lt;https://www.w3.org/TR/rdf-schema/&gt; ;
     dct:format &lt;https://w3id.org/mediatypes/text/turtle&gt; ;
@@ -1937,7 +1940,7 @@ _:4
       vocabularies (RDFS vocabularies or OWL ontologies) [[VOAF]]. Due to VOAF being defined for use with RDF data resources instances
       only, PROF has an alignment with VOAF which is instance-specific: data resources described by instances of PROF's
       <code>prof:ResourceDescriptor</code> class with the property <code>prof:resourceRole</code> linking to the
-      Resource Role <code>role:Vocabulary</code>, or a specialized version of it, may be a <code>voaf:Vocabulary</code>.
+      Resource Role <code>role:vocabulary</code>, or a specialized version of it, may be a <code>voaf:Vocabulary</code>.
     </p>
     <figure id="fig-align-voaf">
       <img src="alignments/voaf.svg" alt="Alignment of PROF with VOAF" style="width:50%;" />
@@ -1951,7 +1954,7 @@ _:4
       <tr>
         <td>instance of rdf:Resource</td>
         <td style="text-align: center;">related to an instance of a <code>prof:ResourceDescriptor</code> via
-          <code>prof:hasArtifact</code> that also relates to the Role <code>role:Vocabulary</code> or specialisation
+          <code>prof:hasArtifact</code> that also relates to the Role <code>role:vocabulary</code> or specialisation
           thereof
         </td>
         <td>instance of voaf:Vocabulary</td></tr>
