@@ -86,7 +86,7 @@ This vocabulary is both a SKOS vocabulary and also a list of instances of the Pr
     skos:definition "Documents, in human-readable form, how to use the profile"@en ;
     skos:prefLabel "Guidance"@en ;
     skos:topConceptOf : ;
-    skos:scopeNote "Many existing profiles treat their human-readable forms (PDF documents etc.) as authoritative. This role is suggestive of non-authoritativeness. For a role for a human-readable resource that is authoritative, see role:Specification."@en ;
+    skos:scopeNote "Many existing profiles treat their human-readable forms (PDF documents etc.) as authoritative. This role is suggestive of non-authoritativeness. For a role for a human-readable resource that is authoritative, see role:specification."@en ;
 .
 
 :mapping a owl:NamedIndividual,
@@ -112,7 +112,7 @@ This vocabulary is both a SKOS vocabulary and also a list of instances of the Pr
     skos:definition "Defining the profile in human-readable form"@en ;
     skos:prefLabel "Specification"@en ;
     skos:topConceptOf : ;
-    skos:scopeNote "This role indicates authoritativeness. For a role for a human-readable resource that is not authoritative, see role:Guidance"@en ;
+    skos:scopeNote "This role indicates authoritativeness. For a role for a human-readable resource that is not authoritative, see role:guidance"@en ;
 .
 
 :validation a owl:NamedIndividual,
